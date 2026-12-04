@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0B1523"/>
+
+  <!-- Subtle top accent bar -->
+  <rect width="1200" height="3" fill="#3B82F6"/>
+
+  <!-- Odyssey logo mark (original viewBox 0 0 512 512, rendered at 120×120, centered) -->
+  <svg x="540" y="175" width="120" height="120" viewBox="0 0 512 512">
+    <path fill="white" d="M428.8,110.4H511v129.2c0,89.7-73,162.7-162.7,162.7h-51.1V320h51.1c44.4,0,80.4-36.1,80.4-80.4V110.4z"/>
+    <path fill="white" d="M83.2,110.4H1v129.2c0,89.7,73,162.7,162.7,162.7h51.1V320h-51.1c-44.4,0-80.4-36.1-80.4-80.4V110.4z"/>
+    <path fill="white" d="M214.9,109.8h82.2l0.1,69l0.3,138.1v3.2c-0.1,0-0.2-0.1-0.3-0.2c-49-28-82.1-80.6-82.2-140.9L214.9,109.8z"/>
+  </svg>
+
+  <!-- Wordmark -->
+  <text
+    x="600" y="348"
+    text-anchor="middle"
+    font-family="Segoe UI, system-ui, -apple-system, sans-serif"
+    font-size="72" font-weight="700"
+    letter-spacing="-2"
+    fill="#EDF2F7"
+  >Odyssey</text>
+
+  <!-- Tagline -->
+  <text
+    x="600" y="400"
+    text-anchor="middle"
+    font-family="Segoe UI, system-ui, -apple-system, sans-serif"
+    font-size="24"
+    fill="#718096"
+  >Catch breaking dependency changes before they catch you.</text>
+
+  <!-- Domain -->
+  <text
+    x="600" y="582"
+    text-anchor="middle"
+    font-family="Segoe UI, system-ui, -apple-system, sans-serif"
+    font-size="18"
+    fill="#2D4A6A"
+  >odyscan.com</text>
+
+  <!-- Bottom accent bar -->
+  <rect y="627" width="1200" height="3" fill="#3B82F6"/>
+
+</svg>
