@@ -1,383 +1,471 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Odyssey - Coming Soon</title>
-        <link rel="icon" href="favicon.ico" />
-        <meta
-            name="description"
-            content="Catch breaking dependency changes before they catch you. Odyssey launches soon."
-        />
 
-        <!-- Open Graph -->
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Odyssey" />
-        <meta property="og:title" content="Odyssey - Coming Soon" />
-        <meta
-            property="og:description"
-            content="Catch breaking dependency changes before they catch you. Odyssey launches soon."
-        />
-        <meta property="og:url" content="https://odyscan.com" />
-        <meta property="og:image" content="https://odyscan.com/og-image.png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-            property="og:image:alt"
-            content="Odyssey - dependency change detection and auto-remediation"
-        />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odyssey: know every change before you upgrade</title>
+  <meta name="description"
+    content="ody shows what each dependency update brings: breaking changes, security fixes, deprecations, license changes. Starting with npm and NuGet. Free, open source, runs on your machine.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
 
-        <!-- Twitter / X Card -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@odyscanhq" />
-        <meta name="twitter:title" content="Odyssey - Coming Soon" />
-        <meta
-            name="twitter:description"
-            content="Catch breaking dependency changes before they catch you. Odyssey launches soon."
-        />
-        <meta name="twitter:image" content="https://odyscan.com/og-image.png" />
-        <meta
-            name="twitter:image:alt"
-            content="Odyssey - dependency change detection and auto-remediation"
-        />
-        <style>
-            *,
-            *::before,
-            *::after {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-            }
+<body>
 
-            :root {
-                --bg: #0b1523;
-                --surface: #162032;
-                --border: #1e3048;
-                --text: #edf2f7;
-                --muted: #718096;
-                --accent: #3b82f6;
-                --accent-h: #2563eb;
-                --success: #86efac;
-            }
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a class="nav__brand" href="#top">
+      <svg class="nav__logo" viewBox="0 110 512 293" aria-hidden="true" fill="currentColor">
+        <path d="M428.8,110.4H511v129.2c0,89.7-73,162.7-162.7,162.7h-51.1V320h51.1c44.4,0,80.4-36.1,80.4-80.4V110.4z" />
+        <path d="M83.2,110.4H1v129.2c0,89.7,73,162.7,162.7,162.7h51.1V320h-51.1c-44.4,0-80.4-36.1-80.4-80.4V110.4z" />
+        <path d="M214.9,109.8h82.2l0.1,69l0.3,138.1v3.2c-0.1,0-0.2-0.1-0.3-0.2c-49-28-82.1-80.6-82.2-140.9L214.9,109.8z" />
+      </svg>Odyssey</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#install">Install</a>
+      <a href="https://docs.odyscan.com/ody/quickstart">Docs</a>
+      <a href="https://github.com/odyscan/ody">GitHub</a>
+      <a href="#platform">Platform</a>
+    </nav>
+  </header>
 
-            html,
-            body {
-                height: 100%;
-            }
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__text">
+        <h1>Know every change before you upgrade.</h1>
+        <p class="lead"><code>ody</code> shows what each dependency update brings: breaking changes, security fixes,
+          deprecations, license changes. Starting with npm and NuGet. Free, open source, runs on your machine.</p>
 
-            body {
-                font-family:
-                    -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
-                    sans-serif;
-                background-color: var(--bg);
-                color: var(--text);
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                min-height: 100vh;
-                padding: 2rem 1.5rem;
-                -webkit-font-smoothing: antialiased;
-            }
-
-            main {
-                width: 100%;
-                max-width: 480px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 2.5rem;
-                text-align: center;
-            }
-
-            /* ── Brand ─────────────────────────────────── */
-
-            .brand {
-                display: flex;
-                align-items: center;
-                gap: 0.875rem;
-            }
-
-            .brand-name {
-                font-size: 1.875rem;
-                font-weight: 700;
-                letter-spacing: -0.03em;
-                color: var(--text);
-                line-height: 1;
-            }
-
-            /* ── Tagline ────────────────────────────────── */
-
-            .tagline {
-                font-size: 1rem;
-                color: var(--muted);
-                line-height: 1.65;
-                max-width: 340px;
-            }
-
-            /* ── Subscribe form ─────────────────────────── */
-
-            .subscribe-wrapper {
-                width: 100%;
-            }
-
-            .subscribe-heading {
-                font-size: 0.8125rem;
-                font-weight: 600;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                color: var(--muted);
-                margin-bottom: 0.875rem;
-            }
-
-            .subscribe-row {
-                display: flex;
-                gap: 0.5rem;
-            }
-
-            .subscribe-row input[type="email"] {
-                flex: 1;
-                min-width: 0;
-                padding: 0.6875rem 0.875rem;
-                background: var(--surface);
-                border: 1px solid var(--border);
-                border-radius: 6px;
-                color: var(--text);
-                font-size: 0.9375rem;
-                outline: none;
-                transition: border-color 0.15s;
-            }
-
-            .subscribe-row input[type="email"]::placeholder {
-                color: var(--muted);
-            }
-
-            .subscribe-row input[type="email"]:focus {
-                border-color: var(--accent);
-            }
-
-            .subscribe-row button[type="submit"] {
-                padding: 0.6875rem 1.25rem;
-                background: var(--accent);
-                color: #fff;
-                border: none;
-                border-radius: 6px;
-                font-size: 0.9375rem;
-                font-weight: 600;
-                cursor: pointer;
-                white-space: nowrap;
-                transition: background 0.15s;
-                flex-shrink: 0;
-            }
-
-            .subscribe-row button[type="submit"]:hover {
-                background: var(--accent-h);
-            }
-
-            .subscribe-row button.loading {
-                display: none;
-            }
-
-            .subscribe-success {
-                display: none;
-                color: var(--success);
-                font-size: 0.9375rem;
-                padding: 0.75rem;
-                background: rgba(134, 239, 172, 0.08);
-                border: 1px solid rgba(134, 239, 172, 0.2);
-                border-radius: 6px;
-            }
-
-            .subscribe-error {
-                display: none;
-                color: #fca5a5;
-                font-size: 0.875rem;
-                margin-top: 0.5rem;
-            }
-
-            /* ── Social links ───────────────────────────── */
-
-            .social-links {
-                display: flex;
-                align-items: center;
-                gap: 1.75rem;
-            }
-
-            .social-links a {
-                color: var(--muted);
-                display: flex;
-                align-items: center;
-                text-decoration: none;
-                transition: color 0.15s;
-            }
-
-            .social-links a:hover {
-                color: var(--text);
-            }
-
-            .social-links svg {
-                width: 20px;
-                height: 20px;
-            }
-
-            /* ── Responsive ─────────────────────────────── */
-
-            @media (max-width: 400px) {
-                .subscribe-row {
-                    flex-direction: column;
-                }
-
-                .subscribe-row button[type="submit"] {
-                    width: 100%;
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <main>
-            <!-- Wordmark -->
-            <div class="brand">
-                <span class="brand-name">Odyssey</span>
+        <div class="install" id="install">
+          <div class="install__head">
+            <div class="switch" role="group" aria-label="Operating system">
+              <button type="button" aria-pressed="true" data-prompt="$"
+                data-cmd="curl -fsSL https://raw.githubusercontent.com/odyscan/ody/main/install.sh | bash">macOS /
+                Linux</button>
+              <button type="button" aria-pressed="false" data-prompt="&gt;"
+                data-cmd="irm https://raw.githubusercontent.com/odyscan/ody/main/install.ps1 | iex">Windows</button>
             </div>
+            <a class="install__more" href="https://docs.odyscan.com/ody/install"
+              title="Homebrew, WinGet, npm, .NET tool, mise">More ways to install</a>
+          </div>
+          <div class="install__row">
+            <code class="install__cmd" id="installCmd" data-prompt="$">curl -fsSL https://raw.githubusercontent.com/odyscan/ody/main/install.sh | bash</code>
+            <button class="btn install__copy" type="button" id="installCopy" aria-live="polite">Copy</button>
+          </div>
+        </div>
+      </div>
 
-            <!-- Tagline -->
-            <p class="tagline">
-                Catch breaking dependency changes before they catch you.
-                Launching soon.
-            </p>
+      <div class="hero__stage" id="heroStage">
+        <svg class="hero__svg" id="heroSvg" viewBox="120 140 1780 880" role="img"
+          aria-label="Your repo in the centre, connected to the packages it depends on. One package is flagged with an alert.">
+          <g id="links"></g>
+          <g id="alertLink">
+            <line id="alertLine" class="alert-line" />
+          </g>
+          <g id="cubes"></g>
+          <g id="alertDot">
+            <circle class="alert-dot__pulse" r="16" />
+            <circle class="alert-dot" r="16" />
+          </g>
 
-            <!-- Subscribe -->
-            <div class="subscribe-wrapper">
-                <p class="subscribe-heading">Get notified at launch</p>
+          <!-- annotations -->
+          <g class="annot">
+            <text x="1460" y="292" class="annot__text">Your repo</text>
+            <path class="draw" pathLength="1"
+              d="M1437,285 C1410,282 1404,300 1403,328 C1402,358 1388,374 1372,368 C1352,360 1356,336 1374,342 C1398,352 1376,400 1330,440" />
+            <path class="draw" pathLength="1" d="M1328,414 L1328,440 L1354,435" />
 
-                <div id="mlb2-40287448" class="ml-subscribe-form-40287448">
-                    <div class="row-form">
-                        <form id="subscribe-form">
-                            <div class="subscribe-row">
-                                <input
-                                    type="email"
-                                    name="fields[email]"
-                                    placeholder="Your email"
-                                    autocomplete="email"
-                                    required
-                                />
-                                <button type="submit" id="subscribe-btn">
-                                    Subscribe
-                                </button>
-                            </div>
-                            <p class="subscribe-error" id="subscribe-error">
-                                Something went wrong - please try again.
-                            </p>
-                        </form>
-                    </div>
+            <text x="545" y="940" text-anchor="end" class="annot__text">Packages</text>
+            <text x="545" y="975" text-anchor="end" class="annot__text">you depend on</text>
+            <path class="draw" pathLength="1"
+              d="M592,950 C640,978 702,976 696,926 C690,880 602,860 593,900 C585,946 684,956 722,914 C760,870 700,820 652,818 C600,816 612,882 702,888 C732,890 760,880 780,868" />
+            <path class="draw" pathLength="1" d="M748,862 L780,868 L762,896" />
+          </g>
+        </svg>
 
-                    <div
-                        class="row-success subscribe-success"
-                        style="display: none"
-                    >
-                        You're on the list - we'll be in touch when Odyssey
-                        launches.
-                    </div>
-                </div>
+        <div class="alert-card" id="alertCard">
+          <div class="alert-card__box">
+            <p class="alert-card__msg is-active"><b>Breaking release</b><code>express</code> 5 removes
+              <code>app.del()</code>, <code>res.sendfile()</code> and more. <code>ody</code> lists all 7 breaking
+              changes from the release notes.</p>
+            <p class="alert-card__msg"><b>Deprecated package</b><code>request</code> was deprecated years ago and is
+              still in your <code>package.json</code>. <code>ody</code> flags it, with the open security advisory.</p>
+            <p class="alert-card__msg"><b>License change</b><code>ua-parser-js</code> 2 moved from MIT to AGPL.
+              <code>ody</code> shows the license change next to the version bump.</p>
+          </div>
+          <div class="alert-card__dots" role="group" aria-label="Examples of what ody finds">
+            <button class="alert-card__dot" type="button" aria-pressed="true" aria-label="Breaking release"></button>
+            <button class="alert-card__dot" type="button" aria-pressed="false" aria-label="Deprecated package"></button>
+            <button class="alert-card__dot" type="button" aria-pressed="false" aria-label="License change"></button>
+            <button type="button" class="alert-card__pause" id="storyPause">Pause</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VOYAGE (contour background wraps the ody sections) ============ -->
+    <div class="voyage" id="voyage">
+      <canvas class="voyage__contours" id="contours" aria-hidden="true"></canvas>
+
+      <!-- ============ DEMO ============ -->
+      <section class="pitch" id="demo">
+        <h2 class="reveal">Four commands, start to finish.</h2>
+        <p class="pitch__sub reveal">Real output from a small sample repo: an Express app and a .NET API.</p>
+
+        <div class="window reveal" id="window">
+          <div class="window__chrome">
+            <div class="switch" role="group" aria-label="Command to replay" id="demoTabs">
+              <button type="button" aria-pressed="true">discover</button>
+              <button type="button" aria-pressed="false">scan</button>
+              <button type="button" aria-pressed="false">report</button>
+              <button type="button" aria-pressed="false">handoff</button>
             </div>
+            <div class="window__controls" aria-hidden="true">
+              <span class="ctl ctl--min"></span><span class="ctl ctl--max"></span><span class="ctl ctl--close"></span>
+            </div>
+          </div>
+          <div class="term" id="demoOut" tabindex="0" role="region" aria-label="Terminal output"></div>
+          <div class="window__bar">
+            <button type="button" class="linkbtn" id="demoReplay">Replay</button>
+            <button type="button" class="linkbtn" id="demoNext">Next: scan</button>
+          </div>
+        </div>
 
-            <!-- Social links -->
-            <nav class="social-links" aria-label="Follow Odyssey">
-                <a
-                    href="https://www.linkedin.com/company/odyscan/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                        />
-                    </svg>
-                </a>
+        <a class="btn btn--ghost btn--lg reveal" href="https://docs.odyscan.com/ody/quickstart" id="docsBtn">Read the
+          quickstart</a>
 
-                <a
-                    href="https://x.com/odyscanhq"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="X / Twitter"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                        />
-                    </svg>
-                </a>
+        <svg class="signature" viewBox="860 80 280 140" aria-hidden="true">
+          <path class="draw" pathLength="1"
+            d="M870,157 C898,122 940,90 958,92 C936,106 900,140 910,150 C932,156 1000,120 1042,122 C1002,126 984,142 1000,160 C1012,172 988,176 992,196 C996,216 1060,212 1130,203" />
+        </svg>
+      </section>
 
-                <a
-                    href="https://bsky.app/profile/odyscan.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Bluesky"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.204-.659-.299-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"
-                        />
-                    </svg>
-                </a>
-            </nav>
-        </main>
+      <!-- ============ FEATURES ============ -->
+      <section class="features" id="features">
+        <h2 class="reveal">What you get</h2>
+        <div class="features__grid">
+          <article class="feature reveal">
+            <h3>Breaking changes</h3>
+            <p><code>ody</code> reads the release notes and changelogs of every version between yours and the latest,
+              and marks the changes that break.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>Security advisories</h3>
+            <p>Direct and transitive packages are checked against the OSV database. Each advisory comes with the
+              version that fixes it.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>Deprecated packages</h3>
+            <p>When a registry marks your version as deprecated, the report says so, with the maintainer’s note.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>License changes</h3>
+            <p>When an upgrade changes the license, say MIT to AGPL, the report says so at the top.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>npm and NuGet</h3>
+            <p>One tool for both. It finds your packages from manifests and lock files, across the whole repo.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>A brief for your coding agent</h3>
+            <p><code>ody handoff</code> writes every open report into one brief. <code>ody skills install</code>
+              teaches your agent to apply it, one dependency per pull request.</p>
+          </article>
+        </div>
+      </section>
 
-        <script>
-            document
-                .getElementById("subscribe-form")
-                .addEventListener("submit", async function (e) {
-                    e.preventDefault();
+      <!-- ============ TRUST ============ -->
+      <section class="trust">
+        <div class="reveal">
+          <h2>It stays on your machine.</h2>
+          <p><a href="https://docs.odyscan.com/ody/security">Read the security model</a></p>
+        </div>
+        <ul class="reveal">
+          <li>No account and no server.</li>
+          <li>It never runs your code: no build, no <code>npm install</code>, no scripts.</li>
+          <li>It never uploads your files. Registries see package names and versions only.</li>
+          <li>No telemetry, unless you point it at your own collector.</li>
+          <li>One binary. No runtime to install.</li>
+          <li>Open source under Apache-2.0.</li>
+        </ul>
+      </section>
+    </div>
 
-                    var btn = document.getElementById("subscribe-btn");
-                    var errorEl = document.getElementById("subscribe-error");
+    <!-- ============ PLATFORM TEASER ============ -->
+    <section class="platform" id="platform">
+      <div class="platform__inner">
+        <h2 class="reveal">Odyssey, the platform</h2>
 
-                    btn.disabled = true;
-                    btn.textContent = "…";
-                    errorEl.style.display = "none";
+        <!-- data-variant: outward | inward | rotate | draw -->
+        <div class="divider" data-variant="outward" aria-hidden="true">
+          <div class="divider__line"></div>
+          <div class="divider__cubes"><span class="divider__cube"></span><span class="divider__cube"></span></div>
+        </div>
 
-                    var body = new URLSearchParams({
-                        "fields[email]": this.elements["fields[email]"].value,
-                        "ml-submit": "1",
-                        anticsrf: "true",
-                    });
+        <p class="platform__lead reveal"><code>ody</code> is the open-source core. Odyssey is the platform we are
+          building on it, for teams that want every repo watched all the time. It is self-hosted first, and it is not
+          released yet.</p>
 
-                    try {
-                        var res = await fetch(
-                            "https://assets.mailerlite.com/jsonp/2286344/forms/185478916462347736/subscribe",
-                            { method: "POST", body: body },
-                        );
-                        var data = await res.json();
+        <div class="platform__grid">
+          <div class="reveal">
+            <table class="compare">
+              <caption class="sr-only">ody compared with Odyssey</caption>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col"><code>ody</code>, today</th>
+                  <th scope="col">Odyssey, coming</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Watches</th>
+                  <td>npm and NuGet packages</td>
+                  <td>Packages, plus REST APIs</td>
+                </tr>
+                <tr>
+                  <th scope="row">Where</th>
+                  <td>One repo, on your machine</td>
+                  <td>All your repos, in one place</td>
+                </tr>
+                <tr>
+                  <th scope="row">When</th>
+                  <td>When you run it</td>
+                  <td>Continuously</td>
+                </tr>
+                <tr>
+                  <th scope="row">Who sees it</th>
+                  <td>You</td>
+                  <td>The team, with roles and notifications</td>
+                </tr>
+              </tbody>
+            </table>
 
-                        if (data.success) {
-                            document.querySelector(".row-form").style.display =
-                                "none";
-                            document.querySelector(
-                                ".row-success",
-                            ).style.display = "block";
-                        } else {
-                            throw new Error("not success");
-                        }
-                    } catch (_) {
-                        errorEl.style.display = "block";
-                        btn.disabled = false;
-                        btn.textContent = "Subscribe";
-                    }
-                });
-        </script>
-        <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7ae8908aa5847779b4f65bd760e1c80"}'></script><!-- End Cloudflare Web Analytics -->
-    </body>
+            <h3>Next on the chart</h3>
+            <ul class="chart-list">
+              <li>More ecosystems: PyPI, Maven, Go…</li>
+              <li>Optional AI, with your own key. It helps where rules run out: finding dependencies, reading changes,
+                writing the report. Everything works with AI off.</li>
+              <li>A hosted version, for teams that do not want to run servers.</li>
+            </ul>
+            <p class="platform__note">The order is not fixed. <a href="https://github.com/odyscan/ody/issues">Tell us
+                what you need first.</a></p>
+          </div>
+
+          <div class="reveal">
+            <h3>Hear when it ships</h3>
+            <p>One email when Odyssey is ready to install.</p>
+            <!-- MailerLite forms: logic in subscribe.js, data-ml-form is the MailerLite form ID -->
+            <form class="subscribe" name="newsletter" data-ml-form="185478916462347736">
+              <div class="subscribe__fields">
+                <input type="email" name="fields[email]" placeholder="Your email" autocomplete="email" required
+                  aria-label="Email address">
+                <button type="submit" class="btn">Subscribe</button>
+              </div>
+              <!-- Honeypot: invisible to people, bots tend to fill it in -->
+              <div class="subscribe__hp" aria-hidden="true">
+                <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <p class="subscribe__error" role="alert" hidden>That did not go through. Please try again.</p>
+              <p class="subscribe__success" role="status" hidden>Thanks! Check your inbox to confirm.</p>
+              <p class="subscribe__note">Sign-ups are handled by MailerLite. See our <a href="/privacy">privacy policy</a>.</p>
+            </form>
+
+            <h3>Join the crew</h3>
+            <p>We are looking for 5–7 design partners to run the full Odyssey platform on their own servers. Free
+              during the program, discounted after launch. In return: weekly feedback, a case study if it goes well,
+              and a say in what we build next.</p>
+            <button class="btn btn--ghost" type="button" id="boardBtn">Board the Ship</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER / NAV CHART ============ -->
+  <footer class="chart">
+    <div class="chart__meta">
+      <span>HDG 090° · SOG 12 kn · ETA v1.0</span>
+      <span>38.37°N 20.72°E — Ithaca <i class="chart__beacon" aria-hidden="true"></i></span>
+    </div>
+    <div class="chart__ruler" id="ruler" aria-hidden="true">
+      <span class="chart__ship" id="ship"></span>
+    </div>
+    <div class="chart__meta chart__meta--legal">
+      <span>© Odyssey. All hands on deck.</span>
+      <span><a href="https://github.com/odyscan/ody">Odyssey Open CLI</a> is open source under Apache-2.0.</span>
+    </div>
+  </footer>
+
+  <!-- ============ BOARDING MODAL ============ -->
+  <dialog class="modal" id="boardDialog" aria-labelledby="boardTitle">
+    <div class="modal__body">
+      <button class="modal__close" type="button" data-close aria-label="Close">×</button>
+      <h3 id="boardTitle">Board the Ship</h3>
+      <p class="modal__lead">Apply to be a design partner. We take 5–7 teams.</p>
+
+      <form class="subscribe" name="design-partner" data-ml-form="205909274399868347">
+        <div class="subscribe__fields subscribe__fields--stack">
+          <label>Name<input type="text" name="fields[name]" autocomplete="name" required autofocus></label>
+          <label>Work email<input type="email" name="fields[email]" autocomplete="email" required></label>
+          <label>Company<input type="text" name="fields[company]" autocomplete="organization" required></label>
+          <label>Company website<input type="url" name="fields[company_url]" autocomplete="url" placeholder="https://"
+              required></label>
+          <label>Stack<input type="text" name="fields[stack]" placeholder=".NET, Node, Python…" required></label>
+          <!-- Options must match the MailerLite field exactly, or MailerLite rejects the sign-up -->
+          <label>Team size
+            <select name="fields[team_size]" required>
+              <option value="">Choose…</option>
+              <option>Less than 10</option>
+              <option>10-50</option>
+              <option>51-100</option>
+              <option>101-500</option>
+              <option>500+</option>
+            </select>
+          </label>
+          <button type="submit" class="btn">Apply</button>
+        </div>
+        <div class="subscribe__hp" aria-hidden="true">
+          <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="subscribe__error" role="alert" hidden>That did not go through. Please try again.</p>
+        <p class="subscribe__success" role="status" hidden>Thanks! We read every application and reply by email.</p>
+        <p class="subscribe__note">Sign-ups are handled by MailerLite. See our <a href="/privacy">privacy policy</a>.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ============ DEMO CAPTURES ============
+       Real `ody` output, replayed by script.js. To refresh: run the command and paste its output.
+       data-tab is the index of the tab, data-wrap lets long lines wrap, data-more is the cut-off marker. -->
+  <script type="text/plain" data-tab="0" data-cmd="ody discover">
+┌───────────┬───────┬─────┬─────────┬─────────┬─────────┐
+│ Ecosystem │ Found │ New │ Updated │ Removed │ Tracked │
+├───────────┼───────┼─────┼─────────┼─────────┼─────────┤
+│ npm       │ 3     │ 3   │ 0       │ 0       │ 3       │
+│ nuget     │ 2     │ 2   │ 0       │ 0       │ 2       │
+└───────────┴───────┴─────┴─────────┴─────────┴─────────┘
+
+npm
+┌─────────┬──────────────┬─────────┬───────┬────────┬──────────────────┐
+│ Tracked │ Name         │ Version │ State │ Frozen │ Manifests        │
+├─────────┼──────────────┼─────────┼───────┼────────┼──────────────────┤
+│ [x]     │ express      │ 4.22.3  │ new   │ -      │ web/package.json │
+│ [x]     │ request      │ 2.88.2  │ new   │ -      │ web/package.json │
+│ [x]     │ ua-parser-js │ 1.0.41  │ new   │ -      │ web/package.json │
+└─────────┴──────────────┴─────────┴───────┴────────┴──────────────────┘
+
+nuget
+┌─────────┬──────────────────┬─────────┬───────┬────────┬─────────────────────┐
+│ Tracked │ Name             │ Version │ State │ Frozen │ Manifests           │
+├─────────┼──────────────────┼─────────┼───────┼────────┼─────────────────────┤
+│ [x]     │ AutoMapper       │ 13.0.1  │ new   │ -      │ api/Shop.Api.csproj │
+│ [x]     │ FluentAssertions │ 7.0.0   │ new   │ -      │ api/Shop.Api.csproj │
+└─────────┴──────────────────┴─────────┴───────┴────────┴─────────────────────┘
+</script>
+  <script type="text/plain" data-tab="1" data-cmd="ody scan">
+Scanned 5 integration(s) in /home/dev/code/demo-shop
+┌───────────┬──────────────────┬─────────┬────────┬──────────┬─────────┐
+│ Ecosystem │ Name             │ Current │ Status │ Versions │ Reports │
+├───────────┼──────────────────┼─────────┼────────┼──────────┼─────────┤
+│ npm       │ express          │ 4.22.3  │ ok     │ 17       │ 1       │
+│ npm       │ request          │ 2.88.2  │ ok     │ 0        │ 1       │
+│ npm       │ ua-parser-js     │ 1.0.41  │ ok     │ 22       │ 1       │
+│ nuget     │ AutoMapper       │ 13.0.1  │ ok     │ 15       │ 1       │
+│ nuget     │ FluentAssertions │ 7.0.0   │ ok     │ 24       │ 1       │
+└───────────┴──────────────────┴─────────┴────────┴──────────┴─────────┘
+Total: 5 scanned, 4 with new versions, 5 report(s), 0 pruned, 0 failed
+Security: 2 package(s) with a security advisory
+Transitive: 115 checked, 4 with a security advisory
+</script>
+  <script type="text/plain" data-tab="2" data-cmd="ody report list">
+Reports in /home/dev/code/demo-shop
+┌───────────┬───────────────────────────┬────────┬────────┬──────────┬────────┬──────────────────────┐
+│ Ecosystem │ Package                   │ From   │ To     │ Severity │ Status │ Generated            │
+├───────────┼───────────────────────────┼────────┼────────┼──────────┼────────┼──────────────────────┤
+│ npm       │ uuid (transitive)         │ 3.4.0  │ 3.4.0  │ Medium   │ active │ 2026-12-10 12:38:06Z │
+│ npm       │ tough-cookie (transitive) │ 2.5.0  │ 2.5.0  │ Medium   │ active │ 2026-12-10 12:38:06Z │
+│ npm       │ qs (transitive)           │ 6.5.6  │ 6.5.6  │ Medium   │ active │ 2026-12-10 12:38:06Z │
+│ npm       │ form-data (transitive)    │ 2.3.3  │ 2.3.3  │ Critical │ active │ 2026-12-10 12:38:06Z │
+│ nuget     │ FluentAssertions          │ 7.0.0  │ 8.11.0 │ Critical │ active │ 2026-12-10 12:38:06Z │
+│ nuget     │ AutoMapper                │ 13.0.1 │ 17.0.0 │ High     │ active │ 2026-12-10 12:37:55Z │
+│ npm       │ ua-parser-js              │ 1.0.41 │ 2.0.11 │ Critical │ active │ 2026-12-10 12:37:46Z │
+│ npm       │ request                   │ 2.88.2 │ 2.88.2 │ Medium   │ active │ 2026-12-10 12:37:45Z │
+│ npm       │ express                   │ 4.22.3 │ 5.3.0  │ Critical │ active │ 2026-12-10 12:37:45Z │
+└───────────┴───────────────────────────┴────────┴────────┴──────────┴────────┴──────────────────────┘
+Total: 9 report(s)
+</script>
+  <script type="text/plain" data-tab="2" data-cmd="ody report show -i ua-parser-js" data-wrap data-more="… 567 more lines">
+# npm · ua-parser-js 1.0.41 → 2.0.11
+
+**Severity:** Critical
+Released: 2026-12-08
+**Declared in:** web/package.json
+**License:** MIT → AGPL-3.0-or-later
+
+Severity: Critical, upgrade 1.0.41 → 2.0.11, 4 breaking change(s), 11 new feature(s)
+
+## Versions in this upgrade
+### 1.0.42
+Released: 2026-12-03
+No release notes. github-releases: returned nothing; changelog: returned nothing.
+
+### 2.0.0-alpha.1
+Released: 2023-03-29
+No release notes. github-releases: returned nothing; changelog: returned nothing.
+
+### 2.0.0-alpha.2
+Released: 2023-04-03
+Release notes: `https://github.com/faisalman/ua-parser-js/releases/tag/2.0.0-alpha.2`
+
+```text
+## Version 2.0.0-alpha.2
+- Fix browser result always returning Chromium when using `withClientHints()`
+- Fix infinite-loop when await-ing `withClientHints()` in non-client-hints browser
+
+## Version 2.0.0-alpha.1
+- Initial work on new major version
+
+# Version 2.0
+- What's breaking:
+  - Browser detection on mobile device: `"Chrome" => "Mobile Chrome"`, `"Firefox" => "Mobile Firefox"`
+  - OS detection: `"Mac OS" => "macOS"`, `"Chromium OS" => "Chrome OS"`
+</script>
+  <script type="text/plain" data-tab="3" data-cmd="ody handoff" data-wrap data-more="… 2,811 more lines">
+# Handoff: 9 open reports
+
+Prepared by `ody handoff` on 2026-12-10 UTC for every integration. Each section below is one open change report. Apply them as the `ody-apply` skill describes: one dependency per branch and pull request. This document changes nothing; the next `ody discover && ody scan` replaces it.
+
+## npm · form-data 2.3.3 → 2.3.3
+
+**Severity:** Critical
+**Resolved in:** web/package-lock.json
+
+### ⚠ Security advisory
+
+- **GHSA-fjxv-7rqg-78g4** (Critical) — form-data uses unsafe random function in form-data for choosing boundary
+  - Fixed in: 2.5.4
+  - `https://osv.dev/vulnerability/GHSA-fjxv-7rqg-78g4`
+- **GHSA-hmw2-7cc7-3qxx** (High) — form-data: CRLF injection in form-data via unescaped multipart field names and filenames
+  - Fixed in: 2.5.6
+  - `https://osv.dev/vulnerability/GHSA-hmw2-7cc7-3qxx`
+
+The lock files resolve form-data 2.3.3 through another dependency, and 2 security advisories affect it.
+
+### How to fix
+
+No manifest names this version; it changes when the lock file is resolved again. In order:
+
+1. Resolve the lock file again within the current ranges: npm update form-data.
+2. If the fixed version is outside those ranges, pin it: `overrides` in package.json (npm).
+3. Otherwise find the dependency that pulls it in (npm explain form-data) and upgrade that.
+</script>
+  <script src="script.js"></script>
+  <script src="subscribe.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7ae8908aa5847779b4f65bd760e1c80"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
 </html>
