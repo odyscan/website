@@ -12,6 +12,13 @@
   src: url("fonts/google-sans-latin.woff2") format("woff2");
 }
 
+/* Android's monospace has no box-drawing glyphs, so ody's tables fell apart there. Subset: ASCII + the page's symbols. */
+@font-face {
+  font-family: "Noto Sans Mono";
+  font-display: swap;
+  src: url("fonts/noto-sans-mono-subset.woff2") format("woff2");
+}
+
 :root {
   --surface: #000000;
   --surface-container: #0d1117;
@@ -25,7 +32,7 @@
   --tertiary: #ff6600;
 
   --font: "Google Sans", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-mono: Consolas, ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --font-mono: Consolas, "Noto Sans Mono", monospace;
 
   --gutter: clamp(16px, 4vw, 48px);
   --content: 1080px;
@@ -241,7 +248,7 @@ h1 {
 
 .term {
   height: 520px; overflow: auto; padding: 22px 30px;
-  font-family: var(--font-mono); font-size: 13px; line-height: 1.35; white-space: pre;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.2; white-space: pre;
   scrollbar-width: thin; scrollbar-color: var(--outline) transparent;
 }
 .term__cmd { margin: 0 0 6px; }
