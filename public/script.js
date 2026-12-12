@@ -220,7 +220,9 @@
       const w = canvas.clientWidth;
       const hgt = canvas.clientHeight;
       if (!w || !hgt) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Stay under 4096 device px tall: larger canvases lose GPU acceleration on many phones
+      // and each draw then blocks the page for ~200ms. Faint masked lines hide the lower resolution.
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, 4096 / hgt);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(hgt * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -291,14 +293,14 @@
     let lastW = 0;
     let raf = 0;
     const redraw = () => {
-      // Ignore height-only resizes (mobile URL bar) to avoid needless repaints.
-      if (canvas.clientWidth === lastW && canvas.height) return;
+      // Ignore height-only resizes (mobile URL bar, font swap): CSS stretches the bitmap, which is invisible here.
+      if (canvas.clientWidth === lastW) return;
       lastW = canvas.clientWidth;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(draw);
     };
-    new ResizeObserver(redraw).observe(canvas.parentElement);
-    document.fonts && document.fonts.ready.then(() => { lastW = 0; redraw(); });
+    // Start after web fonts settle the layout, so the canvas is drawn once instead of twice.
+    (document.fonts?.ready ?? Promise.resolve()).then(() => new ResizeObserver(redraw).observe(canvas.parentElement));
   }
 
   /* ------------------------------------------------------------------------
