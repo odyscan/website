@@ -409,6 +409,15 @@
     $('#boardBtn')?.addEventListener('click', () => dialog.showModal());
     $$('[data-close]', dialog).forEach((b) => b.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    // Links to /#design-partner (docs, emails) open the form directly.
+    const openFromHash = () => { if (location.hash === '#design-partner' && !dialog.open) dialog.showModal(); };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    // Drop the hash on close so the same link opens the dialog again.
+    dialog.addEventListener('close', () => {
+      if (location.hash === '#design-partner') history.replaceState(null, '', location.pathname + location.search);
+    });
   }
 
   /* ------------------------------------------------------------------------
